@@ -24,7 +24,7 @@
 //
 //import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 //
-//@WebMvcTest(UserController.class)
+//@WebMvcTest(EmployeeController.class)
 //public class UserControllerTest {
 //
 //    @Autowired

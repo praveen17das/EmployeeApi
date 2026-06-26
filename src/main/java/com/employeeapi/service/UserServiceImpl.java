@@ -4,7 +4,6 @@ import com.employeeapi.entity.EmployeeEntity;
 import com.employeeapi.exception.ResourceNotFoundException;
 import com.employeeapi.repository.EmployeeRepo;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,6 +13,7 @@ public class UserServiceImpl implements UserService{
 
     @Autowired
     private EmployeeRepo employeeRepo;
+
 
     // CREATE
     public EmployeeEntity saveUser(EmployeeEntity user) {
