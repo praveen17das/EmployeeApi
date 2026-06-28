@@ -17,5 +17,19 @@ pipeline {
             }
         }
 
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t employeeapi:latest .'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh 'docker stop employeeapi || true'
+                sh 'docker rm employeeapi || true'
+                sh 'docker run -d --name employeeapi -p 9092:9092 employeeapi:latest'
+            }
+        }
+
     }
 }
