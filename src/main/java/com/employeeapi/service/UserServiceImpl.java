@@ -15,7 +15,7 @@ public class UserServiceImpl implements UserService{
     private EmployeeRepo employeeRepo;
 
 
-    // CREATE
+    // CREATE employee
     public EmployeeEntity saveUser(EmployeeEntity user) {
 
         return employeeRepo.save(user);
