@@ -1,6 +1,9 @@
 pipeline {
-
     agent any
+
+    environment {
+        IMAGE_NAME = "praveen7820/employeeapi"
+    }
 
     stages {
 
@@ -19,7 +22,21 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t employeeapi:latest .'
+                sh 'docker build -t $IMAGE_NAME:latest .'
+            }
+        }
+
+        stage('Docker Push') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_PASS'
+                )]) {
+
+                    sh 'echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin'
+                    sh 'docker push $IMAGE_NAME:latest'
+                }
             }
         }
 
@@ -27,9 +44,8 @@ pipeline {
             steps {
                 sh 'docker stop employeeapi || true'
                 sh 'docker rm employeeapi || true'
-                sh 'docker run -d --name employeeapi -p 9092:9092 employeeapi:latest'
+                sh 'docker run -d --name employeeapi -p 9092:9092 $IMAGE_NAME:latest'
             }
         }
-
     }
 }
