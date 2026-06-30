@@ -45,6 +45,7 @@ pipeline {
                 sh 'docker stop employeeapi || true'
                 sh 'docker rm employeeapi || true'
                 sh 'docker run -d --name employeeapi -p 9092:9092 $IMAGE_NAME:latest'
+
             }
         }
     }
