@@ -7,9 +7,9 @@ spring:
 
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://mysql:3306/microservice
+    url: jdbc:mysql://mysql:3306/employee_db
     username: root
-    password: Root@1234
+    password: root
 
   jpa:
     hibernate:
